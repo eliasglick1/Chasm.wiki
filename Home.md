@@ -14,6 +14,7 @@ For the language itself, read the [language specification](https://github.com/el
 | --- | --- |
 | [Building and Running](Building-and-Running) | Prerequisites, `make` targets, Windows and WSL notes, command-line usage, and exit codes |
 | [Lexer Design](Lexer-Design) | Rules that the lexer follows |
+| [Keywords](Keywords) | All 70 keywords with a description, and how the lexer treats them |
 | [Error Codes](Error-Codes) | `Error.0000` and on: message, exit code, and cause |
 | [Test File Format](Test-File-Format) | How the `.cm` test files and their expected output blocks work |
 
