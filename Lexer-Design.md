@@ -27,7 +27,7 @@ The split exists because a malformed literal still has a clear extent, so the pa
  
 ### Stray characters: `Error.0017`
  
-Anything that cannot start a token is fatal and reported at that character. That covers `@`, `$`, `?`, `\`, the backtick, every control character (including vertical tab and form feed), `#` (until `^^(hashForDoubleCaretDef)` is implemented as defined in the spec) and any non-ASCII byte outside strings and comments.
+Anything that cannot start a token is fatal and reported at that character. That covers `@`, `$`, `?`, `\`, the backtick, every control character (including vertical tab and form feed), and any non-ASCII byte outside strings and comments.
  
 The message shows a printable character as itself, and any other byte as hex (`0x01`, `0x0C`). A multi-byte character like `é` reports its first byte, `0xC3`.
  
@@ -80,5 +80,5 @@ The `f` suffix is only for floats, so on hex it is just a digit (`0x1f`). Duplic
 ## Punctuation and directives
  
 - `^^` starts a directive or attribute, and the lexer checks for it before `^`.
-- `#` is reserved to become a second spelling of `^^` after `^^(hashForDoubleCaretDef)`. The lexer will need a flag for that, so until then `#` is a stray character.
+- # is lexed as its own Punctuation token (PC_HASHDIRECTIVE). The lexer never turns it into ^^. The rule that # only stands for ^^ after ^^(hashForDoubleCaretDef) is enforced later, when directives are processed.
 - `=>` is the ternary operator, and `++` / `--` are tokens. The lexer makes no judgement about whether they are prefix or postfix.
