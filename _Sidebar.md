@@ -7,4 +7,4 @@
 - [Error Codes](Error-Codes)
 - [Test File Format](Test-File-Format)
 
-[Language Spec](https://github.com/alphafetch/Chasm/blob/master/docs/chasm_spec.md)
+[Language Spec](https://github.com/eliasglick1/Chasm/blob/master/docs/chasm_spec.md)
