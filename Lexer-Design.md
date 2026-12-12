@@ -80,5 +80,5 @@ The `f` suffix is only for floats, so on hex it is just a digit (`0x1f`). Duplic
 ## Punctuation and directives
  
 - `^^` starts a directive or attribute, and the lexer checks for it before `^`.
-- # is lexed as its own Punctuation token (PC_HASHDIRECTIVE). The lexer never turns it into ^^. The rule that # only stands for ^^ after ^^(hashForDoubleCaretDef) is enforced later, when directives are processed.
+- \# is lexed as its own Punctuation token (PC_HASHDIRECTIVE). The lexer never turns it into ^^. The rule that # only stands for ^^ after ^^(hashForDoubleCaretDef) is enforced later, when directives are processed.
 - `=>` is the ternary operator, and `++` / `--` are tokens. The lexer makes no judgement about whether they are prefix or postfix.
