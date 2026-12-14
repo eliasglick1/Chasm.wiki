@@ -10,16 +10,18 @@ These come from the file's contents.
  
 | Code | Message | When it happens |
 | --- | --- | --- |
-| `Error.0000` | `unterminated block comment at file:row:col` | A `/*` has no closing `*/`. Reported at the opening `/*`. Block comments don't nest. |
+| `Error.0000` | `Unterminated block comment at file:row:col` | A `/*` has no closing `*/`. Reported at the opening `/*`. Block comments don't nest. |
 | `Error.0016` | `String unterminated at file:row:col` | A string literal is never closed. Reported at the opening `"`. |
 | `Error.0017` | ``Found bad character `X` at file:row:col`` | A character that cannot start a token. `X` is the character itself if it is printable, or hex such as `0x01` for control characters and non-ASCII bytes. |
 | `Error.0018` | `Embedded NUL found at file:row:col` | A NUL byte (value 0) appears anywhere in the file. Reported at the first one. |
+| `Error.0019` | `Hash found with no definition at file:row:col` | A `#` appears before `^^(hashForDoubleCaretDef)`. Reported at the `#`. After that attribute, `#` may be written in place of `^^`. |
  
 Examples:
  
 ```
 x = 1@2;            →  Error.0017: Found bad character `@` at file.cm:1:6
-x /* never closed   →  Error.0000: unterminated block comment at file.cm:1:3
+x /* never closed   →  Error.0000: Unterminated block comment at file.cm:1:3
+#get io             →  Error.0019: Hash found with no definition at file.cm:1:1
 ```
  
 Malformed number, character and string literals are **not** errors at this stage. They come out as `Invalid` tokens (see [Lexer Design](Lexer-Design)).
@@ -55,4 +57,4 @@ Two outputs use the same exit machinery but are not errors, so they have no `Err
 | Output | Exit code | Stream |
 | --- | --- | --- |
 | `Chasm compilation completed successfully (exited with code 0)` | 0 | standard output |
-| `Usage: cmc [--tokens\|-t] <file>` | 3 | standard output |
+| `Usage: cmc [--tokens|-t|--help|-h] <file>` | 3 | standard output |
