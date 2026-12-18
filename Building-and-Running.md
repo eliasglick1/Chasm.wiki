@@ -29,7 +29,7 @@ The executable is `cmc` on Linux and macOS and `cmc.exe` on Windows.]\
 ## Running
  
 ```
-cmc [--tokens|-t|--help|-h] <file>
+cmc [--tokens|-t|--help|-h|--ast|-p] <file>
 ```
  
 | Invocation | Result |
@@ -41,8 +41,9 @@ cmc [--tokens|-t|--help|-h] <file>
 | `cmc --other file.cm` | Any other argument starting with `-` prints the usage line |
 | `cmc a.cm b.cm` | The last file name given is the one used |
 | `cmc --help` or `cmc -h` | Explicit way to print usage line |
+| `cmc --ast` or `cmc -p` | Print the AST of the given file |
  
-Because tokens are printed as they are lexed, a file with a fatal error prints the tokens *before* the error first. Then the error goes to standard error and the compiler stops. The test files rely on this. See [Test File Format](Test-File-Format).
+Because tokens are printed as they are lexed when using `--tokens`, a file with a fatal error prints the tokens *before* the error first. Then the error goes to standard error and the compiler stops. The test files rely on this. See [Test File Format](Test-File-Format).
 
 ## Token output format
  
